@@ -132,16 +132,15 @@ mf_config = {
 
 for col in final_cols:
     c_min = round(float(train_df[col].min()), 4)
-    c_q25 = round(float(train_df[col].quantile(0.25)), 4)
-    c_med = round(float(train_df[col].median()), 4)
-    c_q75 = round(float(train_df[col].quantile(0.75)), 4)
     c_max = round(float(train_df[col].max()), 4)
+    c_mid = round((c_min + c_max) / 2, 4)
 
     mf_config["universe_of_discourse"][col] = {"min": c_min, "max": c_max}
+    # Standard Ruspini-partitioned Triangular MF
     mf_config["mf_params_triangular"][col] = {
-        "Low": [c_min, c_min, c_q75],
-        "Medium": [c_q25, c_med, c_q75],
-        "High": [c_q25, c_max, c_max]
+        "Low":    [c_min, c_min, c_mid],
+        "Medium": [c_min, c_mid, c_max],
+        "High":   [c_mid, c_max, c_max]
     }
 
 with open("data/processed/mf_config.json", "w") as f:

@@ -1,0 +1,97 @@
+{
+  "random_seed": 42,
+  "inputs": [
+    "Frequency",
+    "Angle_of_attack",
+    "Free_stream_velocity"
+  ],
+  "target": "Sound_pressure_level",
+  "universe_of_discourse": {
+    "Frequency": {
+      "min": 200.0,
+      "max": 20000.0
+    },
+    "Angle_of_attack": {
+      "min": 0.0,
+      "max": 22.2
+    },
+    "Free_stream_velocity": {
+      "min": 31.7,
+      "max": 71.3
+    },
+    "Sound_pressure_level": {
+      "min": 103.38,
+      "max": 140.987
+    }
+  },
+  "mf_params_triangular": {
+    "Frequency": {
+      "Low": [
+        200.0,
+        200.0,
+        4000.0
+      ],
+      "Medium": [
+        800.0,
+        1600.0,
+        4000.0
+      ],
+      "High": [
+        800.0,
+        20000.0,
+        20000.0
+      ]
+    },
+    "Angle_of_attack": {
+      "Low": [
+        0.0,
+        0.0,
+        9.9
+      ],
+      "Medium": [
+        2.0,
+        5.3,
+        9.9
+      ],
+      "High": [
+        2.0,
+        22.2,
+        22.2
+      ]
+    },
+    "Free_stream_velocity": {
+      "Low": [
+        31.7,
+        31.7,
+        71.3
+      ],
+      "Medium": [
+        39.6,
+        55.5,
+        71.3
+      ],
+      "High": [
+        39.6,
+        71.3,
+        71.3
+      ]
+    },
+    "Sound_pressure_level": {
+      "Low": [
+        103.38,
+        103.38,
+        130.0493
+      ],
+      "Medium": [
+        120.301,
+        125.862,
+        130.0493
+      ],
+      "High": [
+        120.301,
+        140.987,
+        140.987
+      ]
+    }
+  }
+}

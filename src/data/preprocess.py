@@ -23,7 +23,7 @@ columns = [
 
 df = pd.read_csv(raw_path, sep="\t", names=columns)
 
-print("=== 1. DATASET OVERVIEW ===")
+print("=== 1. dataset overview ===")
 print(f"Initial rows: {df.shape[0]}, Columns: {df.shape[1]}")
 print("\nData Types:")
 print(df.dtypes)
@@ -44,7 +44,7 @@ train_full, test_full = train_test_split(
 
 #outlier value analysis
 
-print("\n=== 2. OUTLIER ANALYSIS (IQR METHOD - TRAINING SET ONLY) ===")
+print("\n=== 2.outlier analysis ===")
 for col in columns:
     Q1 = train_full[col].quantile(0.25)
     Q3 = train_full[col].quantile(0.75)
@@ -56,7 +56,7 @@ for col in columns:
 
 #correlation analysis and eda charts
 
-print("\n=== 3. PEARSON CORRELATION WITH TARGET (TRAINING SET ONLY) ===")
+print("\n=== 3. pearson correlation with target ===")
 print(train_full.corr(numeric_only=True)["Sound_pressure_level"].sort_values(ascending=False))
 
 #Graph 1: training set variable distributions.
@@ -98,7 +98,7 @@ test_df = test_full[final_cols].copy()
 train_df.to_csv("data/processed/train.csv", index=False)
 test_df.to_csv("data/processed/test.csv", index=False)
 
-print("\n=== 4. TRAINING SET (70%) DESCRIPTIVE STATISTICS (UNIVERSE OF DISCOURSE) ===")
+print("\n=== 4. training set (70%) descriptive statistics ===")
 print(f"Train samples: {len(train_df)} | Test samples: {len(test_df)}\n")
 stats_table = train_df.describe().T[["min", "25%", "50%", "75%", "max", "mean", "std"]]
 print(stats_table.round(4))
@@ -188,5 +188,5 @@ plt.tight_layout()
 plt.savefig("figures/04_membership_functions.png", dpi=150, bbox_inches="tight")
 plt.close()
 
-print("\n✓ Saved: data/processed/train.csv, test.csv, mf_config.json")
-print("✓ Saved: 4 figures in figures/ directory.")
+print("\n Saved: data/processed/train.csv, test.csv, mf_config.json")
+print("Saved: 4 figures in figures/ directory.")

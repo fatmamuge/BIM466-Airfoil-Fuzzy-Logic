@@ -1,4 +1,3 @@
-
 import json
 import numpy as np
 import pandas as pd
@@ -9,12 +8,13 @@ from sugeno_fis import SugenoFIS
 
 
 CONFIG_PATH = "data/processed/mf_config.json"
+TRAIN_PATH = "data/processed/train.csv"
 
 FIGURES_DIR = Path("figures/sugeno")
 
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-GRID_SIZE = 100
+GRID_SIZE = 60
 
 
 # Create input-output surface
@@ -58,8 +58,12 @@ def plot_surface(
 
     Z = predictions.reshape(X.shape)
 
+    # Common training-based output range
+    z_min = ranges[model.target]["min"]
+    z_max = ranges[model.target]["max"]
+
     # Create 3D surface
-    fig = plt.figure(figsize=(10, 7))
+    fig = plt.figure(figsize=(9, 7))
 
     ax = fig.add_subplot(
         111,
@@ -72,8 +76,14 @@ def plot_surface(
         Z,
         cmap="viridis",
         edgecolor="none",
-        antialiased=True
+        alpha=0.95,
+        rcount=GRID_SIZE,
+        ccount=GRID_SIZE,
+        vmin=z_min,
+        vmax=z_max
     )
+
+    ax.set_zlim(z_min, z_max)
 
     labels = {
         "Frequency": "Frequency (Hz)",
@@ -91,35 +101,33 @@ def plot_surface(
         labelpad=10
     )
 
-    ax.set_zlabel(
-        "Predicted Sound Pressure Level (dB)",
-        labelpad=10
-    )
+    ax.set_zlabel("Predicted SPL (dB)")
 
     ax.set_title(
-        "Zero-order Sugeno Ridge - Input-Output Surface\n"
-        f"Fixed {labels[fixed_col]} = {fixed_value}",
-        pad=20
+        f"Sugeno Surface: {x_col.replace('_', ' ')} vs "
+        f"{y_col.replace('_', ' ')}\n"
+        f"({fixed_col.replace('_', ' ')} fixed at {fixed_value})",
+        fontweight="bold"
     )
 
     ax.view_init(
         elev=30,
-        azim=-135
+        azim=-60
     )
 
     fig.colorbar(
         surface,
         ax=ax,
-        shrink=0.65,
-        pad=0.12,
-        label="Sound Pressure Level (dB)"
+        shrink=0.6,
+        pad=0.1,
+        label="Predicted SPL (dB)"
     )
 
     plt.tight_layout()
 
     plt.savefig(
         FIGURES_DIR / filename,
-        dpi=300,
+        dpi=150,
         bbox_inches="tight"
     )
 
@@ -127,6 +135,8 @@ def plot_surface(
 
     # Surface information
     print("\nSurface:", filename)
+    print("Fixed input:", fixed_col)
+    print("Fixed value:", fixed_value)
     print("Grid shape:", Z.shape)
     print("Total predictions:", Z.size)
     print("Missing predictions:", np.isnan(Z).sum())
@@ -149,6 +159,14 @@ def main():
 
     ranges = cfg["universe_of_discourse"]
 
+    # Calculate training medians
+    train = pd.read_csv(TRAIN_PATH)
+
+    medians = {
+        col: float(train[col].median())
+        for col in model.inputs
+    }
+
     # Surface 1
     plot_surface(
         model=model,
@@ -156,7 +174,7 @@ def main():
         x_col="Frequency",
         y_col="Angle_of_attack",
         fixed_col="Free_stream_velocity",
-        fixed_value=51.5,
+        fixed_value=medians["Free_stream_velocity"],
         filename="sugeno_surface_frequency_angle.png"
     )
 
@@ -167,7 +185,7 @@ def main():
         x_col="Frequency",
         y_col="Free_stream_velocity",
         fixed_col="Angle_of_attack",
-        fixed_value=11.1,
+        fixed_value=medians["Angle_of_attack"],
         filename="sugeno_surface_frequency_velocity.png"
     )
 

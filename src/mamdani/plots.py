@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_rules import trimf, TRAIN_PATH
 from mamdani_fis import MamdaniFIS
 
-FIG_DIR = "figures"
+FIG_DIR = "figures/mamdani"
 GRID_SIZE = 60  # points per axis for surface plots
 
 os.makedirs(FIG_DIR, exist_ok=True)
@@ -28,7 +28,7 @@ def plot_output_mfs(fis):
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8)
     ax.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig(f"{FIG_DIR}/05_mamdani_output_mfs.png", dpi=150, bbox_inches="tight")
+    plt.savefig(f"{FIG_DIR}/mamdani_output_mfs.png", dpi=150, bbox_inches="tight")
     plt.close()
 
 
@@ -88,7 +88,7 @@ def plot_rule_table(fis):
     ax.set_title("Mamdani Rule Base (27 rules)", fontweight="bold", pad=10)
     fig.text(0.5, 0.06, "* consequent filled from neighbor rules due to low training support",
              ha="center", fontsize=8)
-    plt.savefig(f"{FIG_DIR}/08_mamdani_rule_table.png", dpi=150, bbox_inches="tight")
+    plt.savefig(f"{FIG_DIR}/mamdani_rule_table.png", dpi=150, bbox_inches="tight")
     plt.close()
 
 
@@ -98,8 +98,8 @@ def main():
     medians = {col: float(train[col].median()) for col in fis.inputs}
 
     plot_output_mfs(fis)
-    plot_surface(fis, "Frequency", "Free_stream_velocity", medians, "06_mamdani_surface_freq_velocity.png")
-    plot_surface(fis, "Frequency", "Angle_of_attack", medians, "07_mamdani_surface_freq_aoa.png")
+    plot_surface(fis, "Frequency", "Free_stream_velocity", medians, "mamdani_surface_frequency_velocity.png")
+    plot_surface(fis, "Frequency", "Angle_of_attack", medians, "mamdani_surface_frequency_angle.png")
     plot_rule_table(fis)
 
     print("Saved: 4 Mamdani figures in figures/ directory.")
